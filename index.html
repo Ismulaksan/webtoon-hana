@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Setelah Lulus, Aku Mencintaimu — Webtoon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@500;700;800&family=Bangers&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2230; --paper:#fffdfa; --accent:#e07a8b; --accent2:#f3b6a0;
+    --bg:#f3ece6; --col:min(720px,100vw);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  img{display:block;width:100%;height:auto}
+
+  /* ---------- Top bar ---------- */
+  .bar{position:fixed;inset:0 0 auto 0;z-index:50;height:52px;display:flex;align-items:center;justify-content:space-between;
+       padding:0 max(14px,calc((100vw - var(--col))/2 + 14px));background:rgba(255,253,250,.86);backdrop-filter:blur(12px);
+       border-bottom:1px solid rgba(42,34,48,.08);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .bar.hide{transform:translateY(-100%)}
+  .bar .brand{font-family:"Playfair Display",serif;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .brand small{font-family:Nunito;font-weight:700;color:var(--accent);margin-left:8px;font-size:12px}
+  .bar nav{display:flex;gap:6px}
+  .bar nav button{padding:7px 12px;border-radius:99px;font-size:13px;font-weight:800;background:#f4e7e2;transition:background .15s, transform .1s}
+  .bar nav button:hover{background:#efd6ce}
+  .bar nav button:active{transform:scale(.96)}
+  .bar nav button:disabled{opacity:.35;cursor:default}
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:60;width:0}
+
+  main{width:var(--col);margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 60px rgba(42,34,48,.08)}
+
+  /* ---------- Home ---------- */
+  .cover{position:relative;overflow:hidden;margin-top:52px}
+  .cover img{aspect-ratio:3/4;object-fit:cover}
+  .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,232,.92) 0%,rgba(255,240,232,.55) 22%,transparent 42%,transparent 70%,rgba(42,34,48,.55) 100%)}
+  .cover .title{position:absolute;z-index:2;top:6%;left:0;right:0;text-align:center;padding:0 8%}
+  .cover .title .pre{font-weight:800;letter-spacing:.3em;font-size:clamp(10px,2.2vw,13px);color:var(--accent);text-transform:uppercase}
+  .cover .title h1{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(34px,8.6vw,62px);line-height:1.02;margin:.25em 0 .2em;color:#3a2530;text-shadow:0 2px 18px rgba(255,255,255,.7)}
+  .cover .title h1 em{font-style:italic;color:var(--accent)}
+  .cover .title p{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(14px,3vw,19px);color:#5a4250}
+  .cover .meta{position:absolute;z-index:2;bottom:4%;left:0;right:0;text-align:center;color:#fff;font-weight:800;letter-spacing:.12em;font-size:clamp(11px,2.4vw,14px)}
+  .intro{padding:28px 26px 8px;line-height:1.7;font-size:15.5px}
+  .intro h2,.cast h2,.eplist h2{font-family:"Playfair Display",serif;font-size:22px;margin-bottom:10px}
+  .intro .start{margin-top:18px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:800;padding:13px 24px;border-radius:99px;box-shadow:0 8px 24px rgba(224,122,139,.35);transition:transform .12s}
+  .intro .start:active{transform:scale(.97)}
+  .cast{padding:26px}
+  .cast .card{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:22px;border-radius:16px;overflow:hidden;background:#faf3ef}
+  .cast .card img{aspect-ratio:16/9;object-fit:cover}
+  .cast .card div{padding:4px 18px 18px;font-size:14.5px;line-height:1.6}
+  .cast .card b{font-family:"Playfair Display",serif;font-size:19px}
+  .cast .card span{color:var(--accent);font-weight:800;margin-left:6px;font-size:13px}
+  .eplist{padding:6px 26px 40px}
+  .ep-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px;border-radius:14px;margin-bottom:10px;background:#faf3ef;transition:background .15s, transform .1s}
+  .ep-item:hover{background:#f4e4de}
+  .ep-item:active{transform:scale(.985)}
+  .ep-item img{width:74px;height:74px;object-fit:cover;border-radius:10px;flex:none;background:#eadbd4}
+  .ep-item .n{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+  .ep-item .t{font-family:"Playfair Display",serif;font-weight:600;font-size:17px;line-height:1.25}
+  .ep-item .c{font-size:12.5px;color:#8a7880;margin-top:2px}
+
+  /* ---------- Episode reader ---------- */
+  .ep-head{padding:100px 30px 70px;text-align:center}
+  .ep-head .n{font-weight:800;letter-spacing:.35em;font-size:13px;color:var(--accent)}
+  .ep-head h2{font-family:"Playfair Display",serif;font-size:clamp(30px,7vw,46px);line-height:1.1;margin:14px 0}
+  .ep-head .line{width:46px;height:3px;background:var(--accent);margin:0 auto;border-radius:3px}
+
+  .panel{position:relative;container-type:inline-size;margin:0 0 9cqw}
+  .panel.art{margin:0 auto 64px;width:100%}
+  .panel.art .frame{position:relative;overflow:hidden;background:#efe6e1}
+  .panel.art .frame img{opacity:0;transition:opacity .5s ease}
+  .panel.art .frame img.ok{opacity:1}
+  .panel.art .missing{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:10%;text-align:center;color:#9b8890;font-size:13px;line-height:1.5;font-style:italic}
+
+  /* Bubbles */
+  .bubbles{position:absolute;inset:0;pointer-events:none}
+  .b{position:absolute;max-width:64%;font-size:clamp(13px,3.3cqw,19px);line-height:1.38;font-weight:700;text-align:center;
+     opacity:0;transform:translateY(6px) scale(.97);transition:opacity .35s ease, transform .35s cubic-bezier(.2,.8,.2,1)}
+  .panel.seen .b{opacity:1;transform:none}
+  .panel.seen .b:nth-child(2){transition-delay:.35s}
+  .panel.seen .b:nth-child(3){transition-delay:.7s}
+  .b.tl{top:3.5%;left:4%} .b.tr{top:3.5%;right:4%} .b.tc{top:3.5%;left:50%;translate:-50% 0}
+  .b.bl{bottom:4%;left:4%} .b.br{bottom:4%;right:4%} .b.bc{bottom:4%;left:50%;translate:-50% 0}
+  .b .who{display:block;font-size:.68em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:2px}
+  .speech{background:#fff;border:2.5px solid var(--ink);border-radius:50%/42%;padding:1em 1.4em;box-shadow:0 3px 0 rgba(42,34,48,.12)}
+  .speech::after{content:"";position:absolute;width:14px;height:14px;background:#fff;border:2.5px solid var(--ink);border-top:0;border-left:0;transform:rotate(45deg)}
+  .speech.tl::after,.speech.tc::after,.speech.tr::after{bottom:-8px;left:32%;transform:rotate(45deg)}
+  .speech.tr::after{left:auto;right:32%}
+  .speech.bl::after,.speech.bc::after,.speech.br::after{top:-8px;left:32%;transform:rotate(225deg)}
+  .speech.br::after{left:auto;right:32%}
+  .thought{background:rgba(255,255,255,.95);border:2px dashed #9c8a94;border-radius:40px;padding:.9em 1.3em;font-style:italic;color:#4b3e47}
+  .whisper{background:rgba(255,255,255,.92);border:2px dotted var(--ink);border-radius:30px;padding:.7em 1.1em;font-size:clamp(12px,2.9cqw,16px)}
+  .narr{background:rgba(42,34,48,.86);color:#fff6ef;border-radius:4px;padding:.7em 1em;font-family:"Playfair Display",serif;font-style:italic;font-weight:600;text-align:left;border-left:4px solid var(--accent)}
+  .sfx{font-family:"Bangers",cursive;font-size:clamp(28px,9cqw,60px);color:#fff;letter-spacing:.04em;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--accent);transform:rotate(-6deg)}
+  .panel.seen .sfx{transform:rotate(-6deg)}
+  .phone{background:#fff;border-radius:18px 18px 18px 4px;padding:.8em 1.1em;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.35);border:1px solid #ddd}
+  .phone .who{color:#5b8def;opacity:1;text-transform:none;letter-spacing:0}
+
+  /* Beat (text-only) panels */
+  .panel.beat{padding:15cqw 10% ;text-align:center;font-family:"Playfair Display",serif;font-size:clamp(17px,4.4cqw,26px);line-height:1.6;white-space:pre-line;margin:0 0 64px}
+  .panel.beat.light{color:#5a4a55}
+  .panel.beat.dark{background:#231c27;color:#f5e9e2}
+  .panel.beat.gold{background:linear-gradient(180deg,#fbe3c4,#f6b99b);color:#4a2c2a;font-style:italic;padding:22cqw 10%}
+  .panel.beat .note{display:block;font-family:Nunito;font-size:.62em;margin-top:.8em;opacity:.6;font-style:normal}
+  .panel.beat .txt{opacity:0;transform:translateY(10px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+  .panel.beat.seen .txt{opacity:1;transform:none}
+
+  .ep-end{padding:60px 30px 90px;text-align:center}
+  .ep-end .tag{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--accent)}
+  .ep-end.final .tag{font-size:44px;font-weight:800;font-style:normal;letter-spacing:.2em;color:#3a2530}
+  .ep-end .hap{margin-top:6px;font-weight:800;letter-spacing:.3em;font-size:12px;color:var(--accent)}
+  .ep-end .btns{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .ep-end .btns button{padding:12px 22px;border-radius:99px;font-weight:800;background:#f4e7e2;transition:transform .1s}
+  .ep-end .btns button.primary{background:var(--accent);color:#fff}
+  .ep-end .btns button:active{transform:scale(.97)}
+
+  @media (prefers-reduced-motion:reduce){ .b,.panel.beat .txt,.panel.art .frame img{transition:none!important;transform:none!important} }
+  @media (hover:none){ .ep-item:hover,.bar nav button:hover{background:inherit} }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="bar" id="bar">
+  <div class="brand" id="brand">Setelah Lulus, Aku Mencintaimu</div>
+  <nav>
+    <button id="prevBtn" aria-label="Episode sebelumnya">‹ Sebelumnya</button>
+    <button id="homeBtn" aria-label="Daftar episode">☰</button>
+    <button id="nextBtn" aria-label="Episode berikutnya">Berikutnya ›</button>
+  </nav>
+</header>
+<main id="app"></main>
+
+<script src="story.js"></script>
+<script>
+const S = window.STORY, app = document.getElementById('app');
+const $ = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const firstImg = (ep) => ep.panels.find(p => p.type === 'art').img;
+
+let io;
+function observe(){
+  io && io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target);} }), {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.panel').forEach(p => io.observe(p));
+}
+
+function home(){
+  document.getElementById('brand').innerHTML = esc(S.title);
+  prevBtn.disabled = true; nextBtn.disabled = false; nextBtn.onclick = () => go(1);
+  app.innerHTML = '';
+  app.append($(`<section class="cover">
+      <img src="assets/cover.jpg" alt="Sampul">
+      <div class="title"><div class="pre">Webtoon Original</div>
+        <h1>Setelah Lulus,<br><em>Aku Mencintaimu</em></h1>
+        <p>${esc(S.altTitle)}</p></div>
+      <div class="meta">${esc(S.genre)} · 5 EPISODE</div></section>`));
+  app.append($(`<section class="intro"><h2>Sinopsis</h2>
+      <p><b>Nadia (22)</b>, mahasiswi tingkat akhir yang cerdas tetapi pendiam, diam-diam mengagumi <b>Arkan (30)</b>, dosen baru yang tegas, cerdas, dan berwibawa.</p>
+      <p style="margin-top:10px">Sebuah proyek penelitian mempertemukan mereka semakin sering. Perhatian kecil dan kesamaan pemikiran menumbuhkan perasaan yang tak pernah direncanakan. Tetapi Arkan adalah dosen pembimbing Nadia — dan ada batas yang tidak boleh ia langgar.</p>
+      <button class="start" onclick="go(1)">Mulai Baca Episode 1 →</button></section>`));
+  app.append($(`<section class="cast"><h2>Tokoh</h2>
+      <div class="card"><img src="assets/characters/nadia.jpg" alt="Nadia"><div><b>Nadia Putri</b><span>22 tahun</span><br>Mahasiswi tingkat akhir. Cerdas dan mandiri, pendiam tetapi berani, punya cita-cita besar.</div></div>
+      <div class="card"><img src="assets/characters/arkan.jpg" alt="Arkan"><div><b>Arkan</b><span>30 tahun</span><br>Dosen muda. Cerdas, tegas, tenang dan dewasa. Menjunjung tinggi profesionalitas.</div></div>
+      <div class="card"><img src="assets/characters/rani.jpg" alt="Rani"><div><b>Rani</b><span>22 tahun</span><br>Sahabat Nadia. Ceria, jahil, dan selalu tahu gosip terbaru di kampus.</div></div></section>`));
+  const list = $(`<section class="eplist"><h2>Daftar Episode</h2></section>`);
+  S.episodes.forEach(ep => {
+    const arts = ep.panels.filter(p => p.type==='art').length;
+    const b = $(`<button class="ep-item"><img src="${firstImg(ep)}" alt="" onerror="this.style.visibility='hidden'">
+      <div><div class="n">EPISODE ${ep.no}</div><div class="t">${esc(ep.title)}</div><div class="c">${ep.panels.length - 1} panel · ${arts} ilustrasi</div></div></button>`);
+    b.onclick = () => go(ep.no); list.append(b);
+  });
+  app.append(list);
+  window.scrollTo(0,0);
+}
+
+function bubble(b){
+  const who = b.who && b.k !== 'thought' && b.k !== 'narr' ? `<span class="who">${esc(b.who)}</span>` : '';
+  return `<div class="b ${b.k} ${b.pos}">${who}${esc(b.t)}</div>`;
+}
+
+function episode(n){
+  const ep = S.episodes[n-1];
+  document.getElementById('brand').innerHTML = `${esc(S.title)}<small>Ep. ${ep.no}</small>`;
+  prevBtn.disabled = n === 1; nextBtn.disabled = n === S.episodes.length;
+  prevBtn.onclick = () => go(n-1); nextBtn.onclick = () => go(n+1);
+  app.innerHTML = '';
+  app.append($(`<section class="ep-head" style="background:linear-gradient(180deg,${ep.color},transparent)">
+      <div class="n">EPISODE ${ep.no}</div><h2>${esc(ep.title)}</h2><div class="line"></div></section>`));
+  ep.panels.forEach(p => {
+    if (p.type === 'art'){
+      const el = $(`<section class="panel art"><div class="frame">
+          <img alt="" loading="lazy" src="${p.img}">
+          <div class="bubbles">${p.bubbles.map(bubble).join('')}</div></div></section>`);
+      const img = el.querySelector('img');
+      img.onload = () => img.classList.add('ok');
+      img.onerror = () => img.replaceWith($(`<div class="missing">[ilustrasi belum tersedia]<br>${esc(p.prompt)}</div>`));
+      app.append(el);
+    } else if (p.type === 'beat'){
+      app.append($(`<section class="panel beat ${p.tone||'light'}"><div class="txt">${esc(p.text)}${p.note?`<span class="note">${esc(p.note)}</span>`:''}</div></section>`));
+    } else if (p.type === 'end'){
+      const last = n === S.episodes.length;
+      const el = $(`<section class="ep-end ${p.final?'final':''}"><div class="tag">${esc(p.text)}</div>
+        ${p.final?'<div class="hap">— HAPPY ENDING —</div>':''}
+        <div class="btns"><button data-a="home">Daftar Episode</button>
+        ${last?'<button class="primary" data-a="restart">Baca dari Awal</button>':`<button class="primary" data-a="next">Episode ${n+1} →</button>`}</div></section>`);
+      el.querySelector('[data-a="home"]').onclick = () => go(0);
+      const pr = el.querySelector('.primary'); pr.onclick = () => go(last ? 1 : n+1);
+      app.append(el);
+    }
+  });
+  window.scrollTo(0,0);
+  observe();
+}
+
+function go(n){ location.hash = n ? `ep${n}` : ''; if (!n) render(); }
+function render(){
+  const m = location.hash.match(/ep(\d)/);
+  const n = m ? +m[1] : 0;
+  (n >= 1 && n <= S.episodes.length) ? episode(n) : home();
+}
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+document.getElementById('homeBtn').onclick = () => go(0);
+window.addEventListener('hashchange', render);
+
+/* progress bar + auto-hide header */
+let lastY = 0; const bar = document.getElementById('bar'), prog = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+  bar.classList.toggle('hide', y > lastY && y > 120); lastY = y;
+}, {passive:true});
+document.addEventListener('keydown', e => {
+  const m = location.hash.match(/ep(\d)/); const n = m ? +m[1] : 0;
+  if (e.key === 'ArrowRight' && n < S.episodes.length) go(n+1);
+  if (e.key === 'ArrowLeft' && n > 1) go(n-1);
+});
+render();
+</script>
+</body>
+</html>
